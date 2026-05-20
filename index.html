@@ -7,16 +7,13 @@
 <meta name="description" content="Engineering Manager & Technical Lead. Architecting distributed systems and engineering cultures that scale."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Fira+Code:wght@300;400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@300;400&display=swap" rel="stylesheet"/>
 <style>
-/* ─── RESET & ROOT ─────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --void:#03040a;
-  --deep:#070b14;
   --panel:rgba(12,20,40,0.7);
   --panel-border:rgba(80,140,255,0.12);
-  --glow-blue:#4f8fff;
   --glow-cyan:#00d4ff;
   --glow-green:#00ff94;
   --text:#e8edf8;
@@ -27,146 +24,190 @@
   --highlight:#00d4ff;
   --radius:12px;
   --font-display:'Syne',sans-serif;
-  --font-body:'Crimson Pro',serif;
+  --font-body:'Libre Baskerville',Georgia,serif;
   --font-mono:'Fira Code',monospace;
 }
+html[lang="ru"]{ --font-body:'PT Serif','Georgia','Times New Roman',serif; }
 
 html{scroll-behavior:smooth;font-size:16px}
 body{
-  background:var(--void);
-  color:var(--text);
-  font-family:var(--font-body);
-  font-weight:300;
-  line-height:1.7;
-  overflow-x:hidden;
-  min-height:100vh;
+  background:var(--void);color:var(--text);
+  font-family:var(--font-body);font-weight:400;
+  line-height:1.7;overflow-x:hidden;min-height:100vh;
 }
 
-/* ─── CANVAS BACKGROUND ────────────────────────── */
-#bg-canvas{
-  position:fixed;inset:0;z-index:0;
-  pointer-events:none;opacity:.55;
-}
+/* ── LANG TRANSITION ── */
+[data-t]{transition:opacity .22s ease}
+body.lang-switching [data-t]{opacity:0}
 
-/* ─── GLOBAL LAYOUT ────────────────────────────── */
+/* ── CANVAS ── */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+
+/* ── LAYOUT ── */
 .page-wrap{position:relative;z-index:1}
 section{padding:100px 0}
 .container{max-width:1100px;margin:0 auto;padding:0 40px}
-
-/* ─── GLASS CARD ───────────────────────────────── */
 .glass{
-  background:var(--panel);
-  border:1px solid var(--panel-border);
-  border-radius:var(--radius);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
+  background:var(--panel);border:1px solid var(--panel-border);
+  border-radius:var(--radius);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
 
-/* ─── NAV ──────────────────────────────────────── */
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
+  position:fixed;top:0;left:0;right:0;z-index:200;
   padding:0 40px;height:64px;
   display:flex;align-items:center;justify-content:space-between;
   transition:background .4s,border-color .4s;
   border-bottom:1px solid transparent;
 }
 nav.scrolled{
-  background:rgba(3,4,10,0.92);
-  backdrop-filter:blur(24px);
+  background:rgba(3,4,10,0.94);backdrop-filter:blur(24px);
   border-color:var(--panel-border);
 }
 .nav-logo{
-  font-family:var(--font-display);
-  font-weight:800;font-size:1.1rem;
-  color:var(--text);text-decoration:none;
-  letter-spacing:.04em;display:flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-weight:800;font-size:1.1rem;
+  color:var(--text);text-decoration:none;letter-spacing:.04em;
+  display:flex;align-items:center;gap:8px;z-index:201;position:relative;
 }
 .nav-logo-dot{
   width:8px;height:8px;border-radius:50%;
-  background:var(--glow-cyan);
-  box-shadow:0 0 12px var(--glow-cyan);
+  background:var(--glow-cyan);box-shadow:0 0 12px var(--glow-cyan);
   animation:pulse-dot 2s ease-in-out infinite;
 }
 @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.7)}}
+
 .nav-links{display:flex;gap:32px;list-style:none}
 .nav-links a{
-  font-family:var(--font-mono);font-size:.72rem;
-  letter-spacing:.08em;text-decoration:none;
-  color:var(--text-muted);transition:color .2s;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;
+  text-decoration:none;color:var(--text-muted);transition:color .2s;
 }
 .nav-links a:hover{color:var(--highlight)}
-.nav-cta{
-  font-family:var(--font-mono);font-size:.72rem;
-  letter-spacing:.08em;text-decoration:none;
-  color:var(--void);
-  background:linear-gradient(135deg,var(--glow-cyan),var(--accent));
-  padding:8px 20px;border-radius:6px;
-  transition:opacity .2s,transform .15s;
-  box-shadow:0 0 20px rgba(0,212,255,.25);
-}
-.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
 
-/* ─── SECTION LABELS ───────────────────────────── */
-.section-tag{
-  font-family:var(--font-mono);font-size:.7rem;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:var(--highlight);margin-bottom:12px;
-  display:flex;align-items:center;gap:10px;
-}
-.section-tag::before{
-  content:'';display:block;width:24px;height:1px;
-  background:var(--highlight);opacity:.6;
-}
-.section-title{
-  font-family:var(--font-display);
-  font-size:clamp(2rem,4vw,3.2rem);
-  font-weight:700;line-height:1.1;
-  color:var(--text);margin-bottom:48px;
-  letter-spacing:-.02em;
-}
+.nav-right{display:flex;align-items:center;gap:12px}
 
-/* ─── HERO ─────────────────────────────────────── */
-#hero{
-  min-height:100vh;
+/* lang toggle */
+.lang-toggle{
   display:flex;align-items:center;
-  padding-top:64px;
-  position:relative;
-  overflow:hidden;
+  background:rgba(12,20,40,.8);border:1px solid var(--panel-border);
+  border-radius:100px;padding:3px;gap:2px;
+}
+.lang-btn{
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;font-weight:400;
+  background:none;border:none;cursor:pointer;padding:5px 12px;border-radius:100px;
+  color:var(--text-muted);transition:background .2s,color .2s;
+}
+.lang-btn.active{
+  background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(79,143,255,.2));
+  color:var(--highlight);border:1px solid rgba(0,212,255,.25);
+}
+.lang-btn:hover:not(.active){color:var(--text)}
+
+.nav-cta{
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;
+  text-decoration:none;color:var(--void);
+  background:linear-gradient(135deg,var(--glow-cyan),var(--accent));
+  padding:8px 20px;border-radius:6px;white-space:nowrap;
+  transition:opacity .2s,transform .15s;box-shadow:0 0 20px rgba(0,212,255,.25);
+  /* magnetic wrapper */
+  display:inline-block;
+}
+.nav-cta:hover{opacity:.88}
+
+/* ── HAMBURGER ── */
+.hamburger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:36px;height:36px;background:none;border:none;cursor:pointer;
+  padding:4px;z-index:201;position:relative;
+}
+.hamburger span{
+  display:block;width:22px;height:1.5px;background:var(--text);
+  transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .25s,width .3s;
+  transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;width:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ── MOBILE MENU OVERLAY ── */
+.mobile-menu{
+  position:fixed;inset:0;z-index:190;
+  background:rgba(3,4,10,.97);backdrop-filter:blur(24px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;
+  opacity:0;pointer-events:none;
+  transition:opacity .4s cubic-bezier(.4,0,.2,1);
+}
+.mobile-menu.open{opacity:1;pointer-events:all}
+.mobile-menu nav-links-m{list-style:none}
+.mobile-nav-links{list-style:none;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:48px}
+.mobile-nav-links li{overflow:hidden}
+.mobile-nav-links a{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2rem,8vw,3.5rem);letter-spacing:-.02em;
+  text-decoration:none;color:var(--text);
+  display:block;padding:6px 0;
+  transition:color .2s;
+  transform:translateY(40px);opacity:0;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s,color .2s;
+}
+.mobile-menu.open .mobile-nav-links a{transform:translateY(0);opacity:1}
+.mobile-nav-links li:nth-child(1) a{transition-delay:.05s}
+.mobile-nav-links li:nth-child(2) a{transition-delay:.1s}
+.mobile-nav-links li:nth-child(3) a{transition-delay:.15s}
+.mobile-nav-links li:nth-child(4) a{transition-delay:.2s}
+.mobile-nav-links a:hover{color:var(--highlight)}
+.mobile-menu-bottom{
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  opacity:0;transform:translateY(20px);
+  transition:opacity .5s .3s,transform .5s .3s;
+}
+.mobile-menu.open .mobile-menu-bottom{opacity:1;transform:none}
+.mobile-menu-lang{display:flex;gap:8px}
+
+/* ══════════════════════════════
+   SECTION LABELS
+══════════════════════════════ */
+.section-tag{
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--highlight);margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.section-tag::before{content:'';display:block;width:24px;height:1px;background:var(--highlight);opacity:.6}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;line-height:1.1;color:var(--text);margin-bottom:48px;letter-spacing:-.02em;
+}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding-top:64px;position:relative;overflow:hidden;
 }
 .hero-glow{
-  position:absolute;
-  width:700px;height:700px;
-  border-radius:50%;
+  position:absolute;width:700px;height:700px;border-radius:50%;
   background:radial-gradient(circle,rgba(79,143,255,.08) 0%,transparent 65%);
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  pointer-events:none;
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
 }
-.hero-inner{
-  display:grid;grid-template-columns:1fr 420px;
-  gap:60px;align-items:center;width:100%;
-}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center;width:100%}
 .hero-status{
   display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--font-mono);font-size:.72rem;
-  letter-spacing:.1em;color:var(--glow-green);
-  background:rgba(0,255,148,.06);
-  border:1px solid rgba(0,255,148,.2);
-  padding:6px 14px;border-radius:100px;
-  margin-bottom:28px;
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;
+  color:var(--glow-green);background:rgba(0,255,148,.06);
+  border:1px solid rgba(0,255,148,.2);padding:6px 14px;border-radius:100px;margin-bottom:28px;
 }
 .status-dot{
-  width:6px;height:6px;border-radius:50%;
-  background:var(--glow-green);
-  box-shadow:0 0 8px var(--glow-green);
-  animation:pulse-dot 1.5s ease-in-out infinite;
+  width:6px;height:6px;border-radius:50%;background:var(--glow-green);
+  box-shadow:0 0 8px var(--glow-green);animation:pulse-dot 1.5s ease-in-out infinite;
 }
+
+/* ── SCRAMBLE NAME ── */
 .hero-name{
   font-family:var(--font-display);
-  font-size:clamp(3.5rem,7vw,6.5rem);
-  font-weight:800;line-height:.95;
-  letter-spacing:-.03em;
-  margin-bottom:20px;
+  font-size:clamp(3.2rem,7vw,6.5rem);font-weight:800;line-height:.95;
+  letter-spacing:-.03em;margin-bottom:20px;display:block;
 }
 .hero-name-first{
   display:block;
@@ -178,422 +219,392 @@ nav.scrolled{
   background:linear-gradient(135deg,var(--glow-cyan),var(--accent));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
+/* scramble chars shown briefly in accent colour */
+.scramble-char{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--highlight),var(--glow-green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
 .hero-title{
-  font-family:var(--font-body);
-  font-size:1.25rem;font-weight:300;font-style:italic;
+  font-family:var(--font-body);font-size:1.15rem;font-weight:400;font-style:italic;
   color:var(--text-muted);margin-bottom:28px;line-height:1.5;
 }
-.hero-summary{
-  font-size:1.05rem;color:var(--text-muted);
-  line-height:1.8;max-width:560px;margin-bottom:40px;
-}
+.hero-summary{font-size:1rem;color:var(--text-muted);line-height:1.85;max-width:560px;margin-bottom:40px}
 .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px}
-.btn-primary{
+
+/* ── MAGNETIC BUTTONS ── */
+.btn-primary,.btn-secondary{
   display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--font-mono);font-size:.78rem;
-  letter-spacing:.06em;text-decoration:none;
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.06em;
+  text-decoration:none;padding:13px 28px;border-radius:8px;
+  transition:box-shadow .2s;
+  position:relative;will-change:transform;
+}
+.btn-primary{
   color:var(--void);
   background:linear-gradient(135deg,var(--glow-cyan),var(--accent));
-  padding:13px 28px;border-radius:8px;
   box-shadow:0 0 30px rgba(0,212,255,.2);
-  transition:transform .2s,box-shadow .2s;
 }
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,212,255,.35)}
+.btn-primary:hover{box-shadow:0 0 44px rgba(0,212,255,.4)}
 .btn-secondary{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--font-mono);font-size:.78rem;
-  letter-spacing:.06em;text-decoration:none;
-  color:var(--text);
-  border:1px solid var(--panel-border);
-  padding:13px 28px;border-radius:8px;
+  color:var(--text);border:1px solid var(--panel-border);
   background:var(--panel);backdrop-filter:blur(10px);
-  transition:border-color .2s,transform .2s;
 }
-.btn-secondary:hover{border-color:var(--highlight);transform:translateY(-2px)}
-.hero-metrics{
-  display:flex;gap:36px;
-}
+.btn-secondary:hover{border-color:var(--highlight)}
+
+.hero-metrics{display:flex;gap:36px;flex-wrap:wrap}
 .metric{display:flex;flex-direction:column;gap:4px}
 .metric-num{
-  font-family:var(--font-display);font-weight:700;
-  font-size:1.8rem;line-height:1;
+  font-family:var(--font-display);font-weight:700;font-size:1.8rem;line-height:1;
   background:linear-gradient(135deg,var(--text),var(--accent-bright));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
-.metric-label{
-  font-family:var(--font-mono);font-size:.65rem;
-  letter-spacing:.12em;text-transform:uppercase;
-  color:var(--text-dim);
-}
+.metric-label{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+
 /* hero card */
-.hero-card{
-  padding:32px;
-  position:relative;overflow:hidden;
-}
+.hero-card{padding:32px;position:relative;overflow:hidden}
 .hero-card::before{
-  content:'';position:absolute;
-  top:-60px;right:-60px;
-  width:200px;height:200px;border-radius:50%;
-  background:radial-gradient(circle,rgba(79,143,255,.15),transparent 70%);
-  pointer-events:none;
+  content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,143,255,.15),transparent 70%);pointer-events:none;
 }
 .hc-avatar{
   width:72px;height:72px;border-radius:50%;
   background:linear-gradient(135deg,var(--accent),var(--glow-cyan));
   display:flex;align-items:center;justify-content:center;
-  font-family:var(--font-display);font-weight:800;
-  font-size:1.6rem;color:var(--void);
-  margin-bottom:20px;
-  box-shadow:0 0 30px rgba(79,143,255,.4);
+  font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--void);
+  margin-bottom:20px;box-shadow:0 0 30px rgba(79,143,255,.4);
 }
-.hc-role{
-  font-family:var(--font-display);font-weight:600;
-  font-size:1rem;color:var(--text);margin-bottom:6px;
-}
-.hc-subtitle{
-  font-family:var(--font-mono);font-size:.7rem;
-  letter-spacing:.06em;color:var(--text-muted);
-  margin-bottom:24px;
-}
+.hc-role{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--text);margin-bottom:6px}
+.hc-subtitle{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;color:var(--text-muted);margin-bottom:24px}
 .hc-divider{height:1px;background:var(--panel-border);margin-bottom:24px}
 .hc-links{display:flex;flex-direction:column;gap:12px}
 .hc-link{
-  display:flex;align-items:center;gap:12px;
-  text-decoration:none;
-  padding:10px 14px;border-radius:8px;
-  border:1px solid transparent;
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  padding:10px 14px;border-radius:8px;border:1px solid transparent;
   transition:background .2s,border-color .2s;
 }
-.hc-link:hover{
-  background:rgba(79,143,255,.07);
-  border-color:var(--panel-border);
-}
+.hc-link:hover{background:rgba(79,143,255,.07);border-color:var(--panel-border)}
 .hc-link-icon{
   width:32px;height:32px;border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;font-size:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;
 }
-.hc-link-text{display:flex;flex-direction:column}
-.hc-link-label{
-  font-family:var(--font-mono);font-size:.62rem;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text-dim);
-}
-.hc-link-value{font-size:.88rem;color:var(--text);letter-spacing:.01em}
-/* icon colors */
+.hc-link-text{display:flex;flex-direction:column;min-width:0}
+.hc-link-label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+.hc-link-value{font-size:.82rem;color:var(--text);letter-spacing:.01em;font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon-email{background:rgba(79,143,255,.15);color:var(--accent)}
 .icon-tg{background:rgba(0,212,255,.12);color:var(--glow-cyan)}
 .icon-li{background:rgba(79,143,255,.12);color:#60a5fa}
 .icon-ch{background:rgba(0,255,148,.1);color:var(--glow-green)}
 
-/* ─── ABOUT / COMPETENCIES ─────────────────────── */
+/* ══════════════════════════════
+   EXPERTISE
+══════════════════════════════ */
 #about{background:transparent}
-.comp-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:16px;margin-bottom:48px;
-}
-.comp-card{
-  padding:24px 20px;
-  transition:transform .25s,border-color .25s;
-}
+.comp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:48px}
+.comp-card{padding:24px 20px;transition:transform .25s,border-color .25s}
 .comp-card:hover{transform:translateY(-4px);border-color:rgba(79,143,255,.3)}
-.comp-icon{
-  width:44px;height:44px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:16px;font-size:20px;
-}
-.comp-card h3{
-  font-family:var(--font-display);font-weight:600;
-  font-size:.88rem;letter-spacing:.04em;
-  color:var(--text);margin-bottom:8px;
-}
-.comp-card p{
-  font-size:.85rem;color:var(--text-muted);line-height:1.6;
-}
-.icon-lead{background:rgba(79,143,255,.12)}
-.icon-arch{background:rgba(0,212,255,.1)}
-.icon-data{background:rgba(0,255,148,.08)}
-.icon-people{background:rgba(255,180,0,.08)}
-.icon-delivery{background:rgba(200,80,255,.08)}
-.icon-backend{background:rgba(255,80,120,.08)}
-.icon-infra{background:rgba(0,255,148,.08)}
-.icon-ai{background:rgba(79,143,255,.12)}
+.comp-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+.comp-card h3{font-family:var(--font-display);font-weight:600;font-size:.88rem;letter-spacing:.04em;color:var(--text);margin-bottom:8px}
+.comp-card p{font-size:.88rem;color:var(--text-muted);line-height:1.65}
+.icon-lead{background:rgba(79,143,255,.12)}.icon-arch{background:rgba(0,212,255,.1)}
+.icon-data{background:rgba(0,255,148,.08)}.icon-people{background:rgba(255,180,0,.08)}
+.icon-delivery{background:rgba(200,80,255,.08)}.icon-backend{background:rgba(255,80,120,.08)}
+.icon-infra{background:rgba(0,255,148,.08)}.icon-ai{background:rgba(79,143,255,.12)}
 
-/* ─── STACK PILLS ──────────────────────────────── */
-.stack-section{margin-top:0}
+.stack-section{padding:32px 36px}
 .stack-group{margin-bottom:24px}
-.stack-group-label{
-  font-family:var(--font-mono);font-size:.65rem;
-  letter-spacing:.14em;text-transform:uppercase;
-  color:var(--text-dim);margin-bottom:12px;
-}
+.stack-group:last-child{margin-bottom:0}
+.stack-group-label{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{
-  font-family:var(--font-mono);font-size:.72rem;
-  letter-spacing:.04em;padding:5px 14px;
-  border-radius:100px;border:1px solid var(--panel-border);
+  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;
+  padding:5px 14px;border-radius:100px;border:1px solid var(--panel-border);
   color:var(--text-muted);background:rgba(12,20,40,.6);
   transition:border-color .2s,color .2s,box-shadow .2s;cursor:default;
 }
-.pill:hover{
-  border-color:var(--accent);color:var(--accent-bright);
-  box-shadow:0 0 16px rgba(79,143,255,.2);
-}
-.pill.core{
-  border-color:rgba(79,143,255,.35);color:var(--accent-bright);
-}
+.pill:hover{border-color:var(--accent);color:var(--accent-bright);box-shadow:0 0 16px rgba(79,143,255,.2)}
+.pill.core{border-color:rgba(79,143,255,.35);color:var(--accent-bright)}
 
-/* ─── EXPERIENCE ───────────────────────────────── */
+/* ══════════════════════════════
+   EXPERIENCE
+══════════════════════════════ */
 #experience{background:transparent}
 .exp-timeline{position:relative;padding-left:32px}
 .exp-timeline::before{
-  content:'';position:absolute;
-  left:0;top:12px;bottom:12px;
-  width:1px;
+  content:'';position:absolute;left:0;top:12px;bottom:12px;width:1px;
   background:linear-gradient(to bottom,transparent,var(--panel-border) 15%,var(--panel-border) 85%,transparent);
 }
-.exp-item{
-  position:relative;margin-bottom:28px;
-}
+.exp-item{position:relative;margin-bottom:28px}
 .exp-item:last-child{margin-bottom:0}
 .exp-dot{
-  position:absolute;left:-38px;top:24px;
-  width:12px;height:12px;border-radius:50%;
-  background:var(--accent);
-  border:2px solid var(--void);
-  box-shadow:0 0 12px rgba(79,143,255,.6);
+  position:absolute;left:-38px;top:24px;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--void);box-shadow:0 0 12px rgba(79,143,255,.6);
 }
-.exp-card{
-  padding:28px 32px;
-  transition:border-color .3s,transform .25s;
-}
+.exp-card{padding:28px 32px;transition:border-color .3s,transform .25s}
 .exp-card:hover{border-color:rgba(79,143,255,.25);transform:translateX(4px)}
-.exp-header{
-  display:flex;justify-content:space-between;
-  align-items:flex-start;gap:16px;margin-bottom:6px;
-  flex-wrap:wrap;
-}
-.exp-role{
-  font-family:var(--font-display);font-weight:700;
-  font-size:1.1rem;color:var(--text);letter-spacing:-.01em;
-}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px;flex-wrap:wrap}
+.exp-role{font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--text);letter-spacing:-.01em}
 .exp-period{
-  font-family:var(--font-mono);font-size:.68rem;
-  letter-spacing:.06em;color:var(--highlight);
-  background:rgba(0,212,255,.08);
-  border:1px solid rgba(0,212,255,.15);
-  padding:4px 12px;border-radius:100px;
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;
+  color:var(--highlight);background:rgba(0,212,255,.08);
+  border:1px solid rgba(0,212,255,.15);padding:4px 12px;border-radius:100px;
   white-space:nowrap;flex-shrink:0;
 }
 .exp-company{
-  font-family:var(--font-mono);font-size:.75rem;
-  letter-spacing:.08em;color:var(--text-muted);
-  margin-bottom:14px;display:flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;
+  color:var(--text-muted);margin-bottom:14px;display:flex;align-items:center;gap:6px;
 }
-.exp-company-dot{
-  width:4px;height:4px;border-radius:50%;
-  background:var(--highlight);opacity:.6;
-}
+.exp-company-dot{width:4px;height:4px;border-radius:50%;background:var(--highlight);opacity:.6}
 .exp-summary{
-  font-size:.95rem;color:var(--text-muted);
-  font-style:italic;margin-bottom:16px;line-height:1.6;
+  font-size:.95rem;color:var(--text-muted);font-style:italic;
+  margin-bottom:16px;line-height:1.65;
   border-left:2px solid rgba(79,143,255,.25);padding-left:14px;
 }
 .exp-points{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
-.exp-points li{
-  font-size:.92rem;color:var(--text-muted);
-  line-height:1.65;padding-left:20px;position:relative;
-}
-.exp-points li::before{
-  content:'▸';position:absolute;left:0;
-  color:var(--accent);font-size:.7rem;top:4px;
-}
-.exp-stack{
-  display:flex;flex-wrap:wrap;gap:6px;
-  padding-top:16px;border-top:1px solid var(--panel-border);
-}
+.exp-points li{font-size:.92rem;color:var(--text-muted);line-height:1.65;padding-left:20px;position:relative}
+.exp-points li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:.7rem;top:4px}
+.exp-stack{display:flex;flex-wrap:wrap;gap:6px;padding-top:16px;border-top:1px solid var(--panel-border)}
 .exp-stack-tag{
-  font-family:var(--font-mono);font-size:.65rem;
-  letter-spacing:.04em;
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.04em;
   padding:3px 10px;border-radius:4px;
-  background:rgba(79,143,255,.08);
-  border:1px solid rgba(79,143,255,.15);
-  color:var(--accent-bright);
+  background:rgba(79,143,255,.08);border:1px solid rgba(79,143,255,.15);color:var(--accent-bright);
 }
 
-/* ─── CHANNEL ──────────────────────────────────── */
+/* ══════════════════════════════
+   CHANNEL
+══════════════════════════════ */
 #channel{background:transparent}
-.channel-wrap{
-  padding:52px;position:relative;overflow:hidden;
-}
+.channel-wrap{padding:52px;position:relative;overflow:hidden}
 .channel-wrap::before{
-  content:'';position:absolute;
-  right:-100px;top:-100px;
-  width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,255,148,.06),transparent 65%);
-  pointer-events:none;
+  content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,148,.06),transparent 65%);pointer-events:none;
 }
 .channel-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.ch-left{}
 .ch-badge{
   display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--font-mono);font-size:.7rem;
-  letter-spacing:.1em;text-transform:uppercase;
-  color:var(--glow-green);
-  background:rgba(0,255,148,.06);
-  border:1px solid rgba(0,255,148,.15);
-  padding:6px 14px;border-radius:100px;
-  margin-bottom:20px;
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--glow-green);background:rgba(0,255,148,.06);
+  border:1px solid rgba(0,255,148,.15);padding:6px 14px;border-radius:100px;margin-bottom:20px;
 }
-.ch-title{
-  font-family:var(--font-display);font-weight:700;
-  font-size:2.2rem;letter-spacing:-.02em;
-  color:var(--text);margin-bottom:16px;line-height:1.1;
-}
-.ch-desc{
-  font-size:1.05rem;color:var(--text-muted);
-  line-height:1.8;margin-bottom:32px;
-}
+.ch-title{font-family:var(--font-display);font-weight:700;font-size:2.2rem;letter-spacing:-.02em;color:var(--text);margin-bottom:16px;line-height:1.1}
+.ch-desc{font-size:1rem;color:var(--text-muted);line-height:1.85;margin-bottom:32px}
 .ch-cta{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--font-mono);font-size:.78rem;
-  letter-spacing:.08em;text-decoration:none;
-  color:var(--void);
+  font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;
+  text-decoration:none;color:var(--void);
   background:linear-gradient(135deg,var(--glow-green),#00b86b);
   padding:13px 28px;border-radius:8px;
   box-shadow:0 0 28px rgba(0,255,148,.2);
-  transition:transform .2s,box-shadow .2s;
+  transition:box-shadow .2s;position:relative;will-change:transform;
 }
-.ch-cta:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,255,148,.35)}
+.ch-cta:hover{box-shadow:0 0 40px rgba(0,255,148,.4)}
 .ch-cta svg{width:16px;height:16px;flex-shrink:0}
 .ch-topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ch-topic{
-  padding:16px 18px;border-radius:10px;
-  border:1px solid var(--panel-border);
-  background:rgba(12,20,40,.5);
-  display:flex;align-items:flex-start;gap:10px;
-  transition:border-color .2s;
+  padding:16px 18px;border-radius:10px;border:1px solid var(--panel-border);
+  background:rgba(12,20,40,.5);display:flex;align-items:flex-start;gap:10px;transition:border-color .2s;
 }
 .ch-topic:hover{border-color:rgba(0,255,148,.2)}
 .ch-topic-icon{font-size:18px;flex-shrink:0;line-height:1.4}
-.ch-topic-text{font-size:.85rem;color:var(--text-muted);line-height:1.5}
-.ch-topic-text strong{
-  display:block;color:var(--text);font-size:.82rem;
-  font-family:var(--font-display);font-weight:600;margin-bottom:2px;
-}
+.ch-topic-text{font-size:.88rem;color:var(--text-muted);line-height:1.5}
+.ch-topic-text strong{display:block;color:var(--text);font-size:.82rem;font-family:var(--font-display);font-weight:600;margin-bottom:2px}
 
-/* ─── EDUCATION ────────────────────────────────── */
+/* ══════════════════════════════
+   EDUCATION
+══════════════════════════════ */
 #education{background:transparent;padding-top:0}
 .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .edu-card{padding:28px 32px;transition:border-color .25s,transform .25s}
 .edu-card:hover{border-color:rgba(79,143,255,.25);transform:translateY(-3px)}
 .edu-icon{font-size:28px;margin-bottom:16px}
-.edu-school{
-  font-family:var(--font-display);font-weight:600;
-  font-size:1rem;color:var(--text);margin-bottom:6px;
-}
-.edu-field{
-  font-family:var(--font-mono);font-size:.72rem;
-  letter-spacing:.08em;color:var(--text-muted);
-}
+.edu-school{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--text);margin-bottom:6px}
+.edu-field{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:var(--text-muted)}
 
-/* ─── CONTACT CTA ──────────────────────────────── */
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
 #contact{padding-bottom:120px}
-.contact-box{
-  padding:64px;text-align:center;
-  position:relative;overflow:hidden;
-}
+.contact-box{padding:64px;text-align:center;position:relative;overflow:hidden}
 .contact-box::before{
   content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 0%,rgba(79,143,255,.08),transparent 60%);
-  pointer-events:none;
+  background:radial-gradient(circle at 50% 0%,rgba(79,143,255,.08),transparent 60%);pointer-events:none;
 }
 .contact-title{
   font-family:var(--font-display);font-weight:700;
-  font-size:clamp(2rem,4vw,3rem);
-  letter-spacing:-.02em;margin-bottom:16px;
+  font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.02em;margin-bottom:16px;
   background:linear-gradient(135deg,var(--text),var(--accent-bright),var(--glow-cyan));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
-.contact-sub{
-  font-size:1.1rem;font-style:italic;
-  color:var(--text-muted);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto;
-}
-.contact-links{
-  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
-}
+.contact-sub{font-size:1rem;font-style:italic;color:var(--text-muted);margin-bottom:40px;max-width:500px;margin-left:auto;margin-right:auto}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .cl-btn{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--font-mono);font-size:.75rem;
-  letter-spacing:.08em;text-decoration:none;
-  color:var(--text);
-  border:1px solid var(--panel-border);
-  padding:12px 24px;border-radius:8px;
+  font-family:var(--font-mono);font-size:.75rem;letter-spacing:.08em;
+  text-decoration:none;color:var(--text);
+  border:1px solid var(--panel-border);padding:12px 24px;border-radius:8px;
   background:var(--panel);backdrop-filter:blur(10px);
-  transition:border-color .2s,color .2s,transform .2s,box-shadow .2s;
+  transition:border-color .2s,color .2s,box-shadow .2s;
+  position:relative;will-change:transform;
 }
-.cl-btn:hover{transform:translateY(-2px)}
 .cl-btn.primary{
-  color:var(--void);
-  background:linear-gradient(135deg,var(--glow-cyan),var(--accent));
-  border-color:transparent;
-  box-shadow:0 0 24px rgba(0,212,255,.2);
+  color:var(--void);background:linear-gradient(135deg,var(--glow-cyan),var(--accent));
+  border-color:transparent;box-shadow:0 0 24px rgba(0,212,255,.2);
 }
 .cl-btn.primary:hover{box-shadow:0 0 36px rgba(0,212,255,.4)}
 .cl-btn-email:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(79,143,255,.15)}
 .cl-btn-tg:hover{border-color:var(--glow-cyan);box-shadow:0 0 20px rgba(0,212,255,.15)}
 .cl-btn-li:hover{border-color:#60a5fa;box-shadow:0 0 20px rgba(96,165,250,.15)}
 
-/* ─── FOOTER ───────────────────────────────────── */
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
 footer{
-  padding:24px 40px;
-  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 40px;display:flex;justify-content:space-between;align-items:center;
   border-top:1px solid var(--panel-border);
-  font-family:var(--font-mono);font-size:.65rem;
-  letter-spacing:.08em;color:var(--text-dim);
+  font-family:var(--font-mono);font-size:.65rem;letter-spacing:.08em;color:var(--text-dim);
 }
 footer a{color:var(--text-dim);text-decoration:none;transition:color .2s}
 footer a:hover{color:var(--highlight)}
 
-/* ─── SCROLL REVEAL ────────────────────────────── */
+/* ══════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════ */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
 .reveal.up{opacity:1;transform:none}
-.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
-.reveal-left.up{opacity:1;transform:none}
-.d100{transition-delay:.1s}.d200{transition-delay:.2s}.d300{transition-delay:.3s}
-.d400{transition-delay:.4s}.d500{transition-delay:.5s}.d600{transition-delay:.6s}
-
-/* ─── HERO ENTER ───────────────────────────────── */
-.h-enter{opacity:0;animation:henter .8s cubic-bezier(.4,0,.2,1) forwards}
+.d100{transition-delay:.1s}.d200{transition-delay:.2s}.d300{transition-delay:.3s}.d400{transition-delay:.4s}
+.h-enter{opacity:0;animation:henter .8s cubic-bezier(.4,0,.2,1) forwards;transform:translateY(20px)}
 @keyframes henter{to{opacity:1;transform:none}}
-.h-enter{transform:translateY(20px)}
 
-/* ─── RESPONSIVE ───────────────────────────────── */
-@media(max-width:900px){
+/* ══════════════════════════════
+   RESPONSIVE — TABLET 960px
+══════════════════════════════ */
+@media(max-width:960px){
   nav{padding:0 20px}
   .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-cta{display:none}
   .container{padding:0 20px}
   section{padding:72px 0}
-  .hero-inner{grid-template-columns:1fr;gap:40px}
+  .hero-inner{grid-template-columns:1fr;gap:36px}
+  .hero-right{order:0} /* card above text on medium */
   .comp-grid{grid-template-columns:1fr 1fr}
   .channel-inner{grid-template-columns:1fr;gap:40px}
   .edu-grid{grid-template-columns:1fr}
   .exp-timeline{padding-left:20px}
   .exp-dot{left:-26px}
   .contact-box{padding:40px 24px}
-  .contact-links{flex-direction:column;align-items:center}
   footer{flex-direction:column;gap:8px;text-align:center}
+  .stack-section{padding:24px 20px}
 }
+
+/* ══════════════════════════════
+   RESPONSIVE — MOBILE 600px
+══════════════════════════════ */
 @media(max-width:600px){
-  .comp-grid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .container{padding:0 16px}
+  nav{padding:0 16px;height:56px}
+  #hero{padding-top:56px;min-height:auto;padding-bottom:40px}
+
+  /* hero stacking */
+  .hero-inner{grid-template-columns:1fr;gap:32px}
+  .hero-right{display:none} /* hide contact card on mobile, links are in footer area */
+  .hero-name{font-size:clamp(2.8rem,14vw,4.5rem)}
+  .hero-title{font-size:1rem}
+  .hero-summary{font-size:.95rem;margin-bottom:28px}
+  .hero-actions{gap:10px;margin-bottom:36px}
+  .btn-primary,.btn-secondary{padding:12px 20px;font-size:.72rem}
+  .hero-metrics{gap:16px;flex-wrap:wrap}
+  .metric-num{font-size:1.5rem}
+  .metric-label{font-size:.58rem}
+  .hero-status{font-size:.65rem;padding:5px 10px}
+
+  /* competencies */
+  .comp-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .comp-card{padding:18px 14px}
+  .comp-icon{width:36px;height:36px;font-size:16px;margin-bottom:12px}
+  .comp-card h3{font-size:.8rem}
+  .comp-card p{font-size:.8rem}
+
+  /* experience */
+  .exp-timeline{padding-left:16px}
+  .exp-dot{left:-22px;width:10px;height:10px}
+  .exp-card{padding:20px 16px}
+  .exp-role{font-size:.95rem}
+  .exp-summary{font-size:.88rem}
+  .exp-points li{font-size:.85rem}
+  .exp-header{flex-direction:column;gap:8px}
+  .exp-period{font-size:.62rem;align-self:flex-start}
+
+  /* channel */
+  .channel-wrap{padding:28px 20px}
+  .channel-inner{gap:28px}
+  .ch-title{font-size:1.6rem}
+  .ch-desc{font-size:.92rem}
   .ch-topics{grid-template-columns:1fr}
-  .hero-metrics{gap:24px}
+  .ch-topic{padding:12px 14px}
+
+  /* education */
+  .edu-card{padding:20px}
+
+  /* contact */
+  .contact-box{padding:32px 16px}
+  .contact-title{font-size:1.5rem}
+  .contact-sub{font-size:.9rem}
+  .contact-links{flex-direction:column;align-items:stretch;gap:10px}
+  .cl-btn{justify-content:center;padding:14px 20px}
+
+  /* stack pills */
+  .stack-section{padding:20px 16px}
+  .pill{font-size:.65rem;padding:4px 10px}
+
+  /* footer */
+  footer{padding:20px 16px;font-size:.6rem}
+
+  /* section headings */
+  .section-title{margin-bottom:28px;font-size:1.7rem}
+
+  /* nav right */
+  .nav-right{gap:8px}
+  .lang-btn{padding:4px 8px;font-size:.6rem}
+}
+
+/* ══════════════════════════════
+   MOBILE CONTACT STRIP
+   (replaces the hidden card)
+══════════════════════════════ */
+.mobile-contact-strip{
+  display:none;
+  background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);
+  padding:20px;margin-top:0;
+}
+.mobile-contact-strip .hc-links{display:flex;flex-direction:column;gap:10px}
+.mobile-contact-strip .hc-link{padding:10px 12px}
+@media(max-width:600px){
+  .mobile-contact-strip{display:block}
 }
 </style>
 </head>
 <body>
-
 <canvas id="bg-canvas"></canvas>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-nav-links">
+    <li><a href="#about" data-t="nav.expertise" data-close-menu>Expertise</a></li>
+    <li><a href="#experience" data-t="nav.career" data-close-menu>Career</a></li>
+    <li><a href="#channel" data-t="nav.channel" data-close-menu>Channel</a></li>
+    <li><a href="#contact" data-t="nav.contact" data-close-menu>Contact</a></li>
+  </ul>
+  <div class="mobile-menu-bottom">
+    <div class="mobile-menu-lang lang-toggle" role="group">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+    </div>
+    <a href="mailto:denis.grinshpun@gmail.com" class="nav-cta" style="display:inline-block" data-t="nav.cta">Get in touch</a>
+  </div>
+</div>
 
 <div class="page-wrap">
 
@@ -604,12 +615,21 @@ footer a:hover{color:var(--highlight)}
     DG
   </a>
   <ul class="nav-links">
-    <li><a href="#about">Expertise</a></li>
-    <li><a href="#experience">Career</a></li>
-    <li><a href="#channel">Channel</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about" data-t="nav.expertise">Expertise</a></li>
+    <li><a href="#experience" data-t="nav.career">Career</a></li>
+    <li><a href="#channel" data-t="nav.channel">Channel</a></li>
+    <li><a href="#contact" data-t="nav.contact">Contact</a></li>
   </ul>
-  <a href="mailto:denis.grinshpun@gmail.com" class="nav-cta">Get in touch</a>
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+    </div>
+    <a href="mailto:denis.grinshpun@gmail.com" class="nav-cta" data-t="nav.cta">Get in touch</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -620,89 +640,80 @@ footer a:hover{color:var(--highlight)}
       <div class="hero-left">
         <div class="hero-status h-enter" style="animation-delay:.1s">
           <div class="status-dot"></div>
-          Open to remote &amp; relocation
+          <span data-t="hero.status">Open to remote &amp; relocation</span>
         </div>
         <h1>
-          <span class="hero-name-first hero-name h-enter" style="animation-delay:.2s">Denis</span>
-          <span class="hero-name-last hero-name h-enter" style="animation-delay:.32s">Grinshpun</span>
+          <span class="hero-name hero-name-first" id="scramble-first" data-target="Denis" style="opacity:0;animation:henter .01s .2s forwards">Denis</span>
+          <span class="hero-name hero-name-last" id="scramble-last" data-target="Grinshpun" style="opacity:0;animation:henter .01s .2s forwards">Grinshpun</span>
         </h1>
-        <p class="hero-title h-enter" style="animation-delay:.44s">Engineering Manager · Technical Lead · Platform Architect</p>
-        <p class="hero-summary h-enter" style="animation-delay:.54s">
-          Engineering leader with 8+ years architecting distributed systems and driving high-impact delivery across FinTech and enterprise. I combine deep backend expertise with pragmatic leadership — aligning engineering delivery with business outcomes, at pace.
-        </p>
+        <p class="hero-title h-enter" style="animation-delay:.44s" data-t="hero.title">Engineering Manager · Technical Lead · Platform Architect</p>
+        <p class="hero-summary h-enter" style="animation-delay:.54s" data-t="hero.summary">Engineering leader with 8+ years architecting distributed systems and driving high-impact delivery across FinTech and enterprise. I combine deep backend expertise with pragmatic leadership — aligning engineering delivery with business outcomes, at pace.</p>
         <div class="hero-actions h-enter" style="animation-delay:.64s">
-          <a href="#experience" class="btn-primary">
+          <a href="#experience" class="btn-primary mag-btn">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-            View career
+            <span data-t="hero.btn.career">View career</span>
           </a>
-          <a href="mailto:denis.grinshpun@gmail.com" class="btn-secondary">
+          <a href="mailto:denis.grinshpun@gmail.com" class="btn-secondary mag-btn">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Write to me
+            <span data-t="hero.btn.email">Write to me</span>
           </a>
         </div>
         <div class="hero-metrics h-enter" style="animation-delay:.74s">
-          <div class="metric">
-            <span class="metric-num">8+</span>
-            <span class="metric-label">Years</span>
-          </div>
-          <div class="metric">
-            <span class="metric-num">3</span>
-            <span class="metric-label">Industries</span>
-          </div>
-          <div class="metric">
-            <span class="metric-num">&lt;1d</span>
-            <span class="metric-label">TTM achieved</span>
-          </div>
-          <div class="metric">
-            <span class="metric-num">3×</span>
-            <span class="metric-label">Parallel streams</span>
-          </div>
+          <div class="metric"><span class="metric-num">8+</span><span class="metric-label" data-t="metric.years">Years</span></div>
+          <div class="metric"><span class="metric-num">3</span><span class="metric-label" data-t="metric.industries">Industries</span></div>
+          <div class="metric"><span class="metric-num">&lt;1d</span><span class="metric-label" data-t="metric.ttm">TTM achieved</span></div>
+          <div class="metric"><span class="metric-num">3×</span><span class="metric-label" data-t="metric.streams">Parallel streams</span></div>
         </div>
       </div>
 
+      <!-- card — hidden on mobile via CSS, shown on ≥601px -->
       <div class="hero-right h-enter" style="animation-delay:.35s">
         <div class="glass hero-card">
           <div class="hc-avatar">DG</div>
-          <div class="hc-role">Senior Engineering Manager</div>
+          <div class="hc-role" data-t="card.role">Senior Engineering Manager</div>
           <div class="hc-subtitle">Backend &amp; Platform · Java · Kotlin · K8s</div>
           <div class="hc-divider"></div>
           <div class="hc-links">
             <a href="mailto:denis.grinshpun@gmail.com" class="hc-link">
-              <div class="hc-link-icon icon-email">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              </div>
-              <div class="hc-link-text">
-                <span class="hc-link-label">Email</span>
-                <span class="hc-link-value">denis.grinshpun@gmail.com</span>
-              </div>
+              <div class="hc-link-icon icon-email"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+              <div class="hc-link-text"><span class="hc-link-label" data-t="contact.email">Email</span><span class="hc-link-value">denis.grinshpun@gmail.com</span></div>
             </a>
             <a href="https://t.me/grinshpun_denis" target="_blank" rel="noopener" class="hc-link">
-              <div class="hc-link-icon icon-tg">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-              </div>
-              <div class="hc-link-text">
-                <span class="hc-link-label">Telegram</span>
-                <span class="hc-link-value">@grinshpun_denis</span>
-              </div>
+              <div class="hc-link-icon icon-tg"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+              <div class="hc-link-text"><span class="hc-link-label">Telegram</span><span class="hc-link-value">@grinshpun_denis</span></div>
             </a>
             <a href="https://linkedin.com/in/denis-grinshpun" target="_blank" rel="noopener" class="hc-link">
-              <div class="hc-link-icon icon-li">
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              </div>
-              <div class="hc-link-text">
-                <span class="hc-link-label">LinkedIn</span>
-                <span class="hc-link-value">denis-grinshpun</span>
-              </div>
+              <div class="hc-link-icon icon-li"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+              <div class="hc-link-text"><span class="hc-link-label">LinkedIn</span><span class="hc-link-value">denis-grinshpun</span></div>
             </a>
             <a href="https://t.me/leadthecode" target="_blank" rel="noopener" class="hc-link">
               <div class="hc-link-icon icon-ch">✦</div>
-              <div class="hc-link-text">
-                <span class="hc-link-label">Channel</span>
-                <span class="hc-link-value">LeadTheCode</span>
-              </div>
+              <div class="hc-link-text"><span class="hc-link-label" data-t="contact.channel">Channel</span><span class="hc-link-value">LeadTheCode</span></div>
             </a>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Mobile contact strip (visible only on small screens) -->
+    <div class="mobile-contact-strip h-enter" style="animation-delay:.8s">
+      <div class="hc-links">
+        <a href="mailto:denis.grinshpun@gmail.com" class="hc-link">
+          <div class="hc-link-icon icon-email"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="hc-link-text"><span class="hc-link-label" data-t="contact.email">Email</span><span class="hc-link-value">denis.grinshpun@gmail.com</span></div>
+        </a>
+        <a href="https://t.me/grinshpun_denis" target="_blank" rel="noopener" class="hc-link">
+          <div class="hc-link-icon icon-tg"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div>
+          <div class="hc-link-text"><span class="hc-link-label">Telegram</span><span class="hc-link-value">@grinshpun_denis</span></div>
+        </a>
+        <a href="https://linkedin.com/in/denis-grinshpun" target="_blank" rel="noopener" class="hc-link">
+          <div class="hc-link-icon icon-li"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div class="hc-link-text"><span class="hc-link-label">LinkedIn</span><span class="hc-link-value">denis-grinshpun</span></div>
+        </a>
+        <a href="https://t.me/leadthecode" target="_blank" rel="noopener" class="hc-link">
+          <div class="hc-link-icon icon-ch">✦</div>
+          <div class="hc-link-text"><span class="hc-link-label" data-t="contact.channel">Channel</span><span class="hc-link-value">LeadTheCode</span></div>
+        </a>
       </div>
     </div>
   </div>
@@ -711,83 +722,30 @@ footer a:hover{color:var(--highlight)}
 <!-- EXPERTISE -->
 <section id="about">
   <div class="container">
-    <p class="section-tag reveal">Core competencies</p>
-    <h2 class="section-title reveal">What I bring to the table</h2>
-
+    <p class="section-tag reveal" data-t="about.tag">Core competencies</p>
+    <h2 class="section-title reveal" data-t="about.title">What I bring to the table</h2>
     <div class="comp-grid">
-      <div class="glass comp-card reveal d100">
-        <div class="comp-icon icon-lead">🧭</div>
-        <h3>Leadership</h3>
-        <p>Engineering management, technical strategy, stakeholder alignment, 1:1s, growth planning at team scale.</p>
-      </div>
-      <div class="glass comp-card reveal d200">
-        <div class="comp-icon icon-arch">⬡</div>
-        <h3>Architecture</h3>
-        <p>Distributed systems, microservices, event-driven design, platform engineering for high-load production.</p>
-      </div>
-      <div class="glass comp-card reveal d300">
-        <div class="comp-icon icon-delivery">🚀</div>
-        <h3>Delivery</h3>
-        <p>Agile, DORA metrics, CI/CD, cross-team coordination. Proven: TTM from weeks to under 1 day.</p>
-      </div>
-      <div class="glass comp-card reveal d400">
-        <div class="comp-icon icon-backend">⚙️</div>
-        <h3>Backend Engineering</h3>
-        <p>Java, Kotlin, Spring Boot/Cloud, REST APIs, high-load systems — hands-on, not just advisory.</p>
-      </div>
-      <div class="glass comp-card reveal d100">
-        <div class="comp-icon icon-data">🗄️</div>
-        <h3>Data &amp; Messaging</h3>
-        <p>PostgreSQL, MongoDB, Redis, Cassandra, Kafka, RabbitMQ — the full backend data stack.</p>
-      </div>
-      <div class="glass comp-card reveal d200">
-        <div class="comp-icon icon-infra">☸️</div>
-        <h3>Infrastructure</h3>
-        <p>Kubernetes, Docker, CI/CD pipelines, infrastructure automation for scalable, reliable deployments.</p>
-      </div>
-      <div class="glass comp-card reveal d300">
-        <div class="comp-icon icon-people">🌱</div>
-        <h3>People</h3>
-        <p>Mentoring, hiring, engineering culture — building T-shaped &amp; M-shaped engineers who scale.</p>
-      </div>
-      <div class="glass comp-card reveal d400">
-        <div class="comp-icon icon-ai">🤖</div>
-        <h3>AI Practices</h3>
-        <p>AI-assisted engineering, dev standards, productivity tooling — shipping the future, responsibly.</p>
-      </div>
+      <div class="glass comp-card reveal d100"><div class="comp-icon icon-lead">🧭</div><h3 data-t="comp.lead.title">Leadership</h3><p data-t="comp.lead.desc">Engineering management, technical strategy, stakeholder alignment, 1:1s, growth planning at team scale.</p></div>
+      <div class="glass comp-card reveal d200"><div class="comp-icon icon-arch">⬡</div><h3 data-t="comp.arch.title">Architecture</h3><p data-t="comp.arch.desc">Distributed systems, microservices, event-driven design, platform engineering for high-load production.</p></div>
+      <div class="glass comp-card reveal d300"><div class="comp-icon icon-delivery">🚀</div><h3 data-t="comp.delivery.title">Delivery</h3><p data-t="comp.delivery.desc">Agile, DORA metrics, CI/CD, cross-team coordination. Proven: TTM from weeks to under 1 day.</p></div>
+      <div class="glass comp-card reveal d400"><div class="comp-icon icon-backend">⚙️</div><h3 data-t="comp.backend.title">Backend Engineering</h3><p data-t="comp.backend.desc">Java, Kotlin, Spring Boot/Cloud, REST APIs, high-load systems — hands-on, not just advisory.</p></div>
+      <div class="glass comp-card reveal d100"><div class="comp-icon icon-data">🗄️</div><h3 data-t="comp.data.title">Data &amp; Messaging</h3><p data-t="comp.data.desc">PostgreSQL, MongoDB, Redis, Cassandra, Kafka, RabbitMQ — the full backend data stack.</p></div>
+      <div class="glass comp-card reveal d200"><div class="comp-icon icon-infra">☸️</div><h3 data-t="comp.infra.title">Infrastructure</h3><p data-t="comp.infra.desc">Kubernetes, Docker, CI/CD pipelines, infrastructure automation for scalable, reliable deployments.</p></div>
+      <div class="glass comp-card reveal d300"><div class="comp-icon icon-people">🌱</div><h3 data-t="comp.people.title">People</h3><p data-t="comp.people.desc">Mentoring, hiring, engineering culture — building T-shaped &amp; M-shaped engineers who scale.</p></div>
+      <div class="glass comp-card reveal d400"><div class="comp-icon icon-ai">🤖</div><h3 data-t="comp.ai.title">AI Practices</h3><p data-t="comp.ai.desc">AI-assisted engineering, dev standards, productivity tooling — shipping the future, responsibly.</p></div>
     </div>
-
-    <div class="glass stack-section reveal" style="padding:32px 36px">
+    <div class="glass stack-section reveal">
       <div class="stack-group">
-        <div class="stack-group-label">Primary languages &amp; frameworks</div>
-        <div class="pills">
-          <span class="pill core">Java</span>
-          <span class="pill core">Kotlin</span>
-          <span class="pill core">Spring Boot</span>
-          <span class="pill core">Spring Cloud</span>
-        </div>
+        <div class="stack-group-label" data-t="stack.lang">Primary languages &amp; frameworks</div>
+        <div class="pills"><span class="pill core">Java</span><span class="pill core">Kotlin</span><span class="pill core">Spring Boot</span><span class="pill core">Spring Cloud</span></div>
       </div>
       <div class="stack-group">
-        <div class="stack-group-label">Messaging &amp; data</div>
-        <div class="pills">
-          <span class="pill core">Apache Kafka</span>
-          <span class="pill">RabbitMQ</span>
-          <span class="pill core">PostgreSQL</span>
-          <span class="pill">MongoDB</span>
-          <span class="pill">Redis</span>
-          <span class="pill">Cassandra</span>
-        </div>
+        <div class="stack-group-label" data-t="stack.data">Messaging &amp; data</div>
+        <div class="pills"><span class="pill core">Apache Kafka</span><span class="pill">RabbitMQ</span><span class="pill core">PostgreSQL</span><span class="pill">MongoDB</span><span class="pill">Redis</span><span class="pill">Cassandra</span></div>
       </div>
-      <div class="stack-group" style="margin-bottom:0">
-        <div class="stack-group-label">Infrastructure &amp; tooling</div>
-        <div class="pills">
-          <span class="pill core">Kubernetes</span>
-          <span class="pill core">Docker</span>
-          <span class="pill">CI/CD</span>
-          <span class="pill">Microservices</span>
-          <span class="pill">REST APIs</span>
-          <span class="pill">BPMN/UML</span>
-        </div>
+      <div class="stack-group">
+        <div class="stack-group-label" data-t="stack.infra">Infrastructure &amp; tooling</div>
+        <div class="pills"><span class="pill core">Kubernetes</span><span class="pill core">Docker</span><span class="pill">CI/CD</span><span class="pill">Microservices</span><span class="pill">REST APIs</span><span class="pill">BPMN/UML</span></div>
       </div>
     </div>
   </div>
@@ -796,141 +754,86 @@ footer a:hover{color:var(--highlight)}
 <!-- EXPERIENCE -->
 <section id="experience">
   <div class="container">
-    <p class="section-tag reveal">Track record</p>
-    <h2 class="section-title reveal">Career</h2>
+    <p class="section-tag reveal" data-t="exp.tag">Track record</p>
+    <h2 class="section-title reveal" data-t="exp.title">Career</h2>
     <div class="exp-timeline">
 
       <div class="exp-item reveal">
         <div class="exp-dot"></div>
         <div class="glass exp-card">
-          <div class="exp-header">
-            <div class="exp-role">Senior Software Engineering Manager</div>
-            <div class="exp-period">Nov 2025 – Mar 2026</div>
-          </div>
-          <div class="exp-company">
-            <div class="exp-company-dot"></div>
-            Raiffeisen Bank · FinTech / SME Onboarding
-          </div>
-          <p class="exp-summary">Led cross-functional engineering team responsible for customer onboarding and account opening flows in the SME FinTech domain.</p>
+          <div class="exp-header"><div class="exp-role" data-t="exp1.role">Senior Software Engineering Manager</div><div class="exp-period">Nov 2025 – Mar 2026</div></div>
+          <div class="exp-company"><div class="exp-company-dot"></div><span data-t="exp1.company">Raiffeisen Bank · FinTech / SME Onboarding</span></div>
+          <p class="exp-summary" data-t="exp1.summary">Led cross-functional engineering team responsible for customer onboarding and account opening flows in the SME FinTech domain.</p>
           <ul class="exp-points">
-            <li>Slashed time-to-market to <strong>under 1 day</strong> through delivery workflow optimisation and process redesign.</li>
-            <li>Pioneered <strong>AI-assisted engineering practices</strong> and internal development standards, lifting team productivity.</li>
-            <li>Drove architecture governance, technical debt reduction and quality improvements as part of technical strategy.</li>
-            <li>Improved delivery predictability by implementing <strong>DORA metrics</strong> and continuous feedback loops.</li>
-            <li>Ran 1:1s, mentoring and growth planning; contributed to T-shaped &amp; M-shaped engineering culture.</li>
+            <li data-t="exp1.p1">Slashed time-to-market to <strong>under 1 day</strong> through delivery workflow optimisation and process redesign.</li>
+            <li data-t="exp1.p2">Pioneered <strong>AI-assisted engineering practices</strong> and internal development standards, lifting team productivity.</li>
+            <li data-t="exp1.p3">Drove architecture governance, technical debt reduction and quality improvements as part of technical strategy.</li>
+            <li data-t="exp1.p4">Improved delivery predictability by implementing <strong>DORA metrics</strong> and continuous feedback loops.</li>
+            <li data-t="exp1.p5">Ran 1:1s, mentoring and growth planning; contributed to T-shaped &amp; M-shaped engineering culture.</li>
           </ul>
-          <div class="exp-stack">
-            <span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Kotlin</span>
-            <span class="exp-stack-tag">Spring Boot</span><span class="exp-stack-tag">Kafka</span>
-            <span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">Redis</span>
-            <span class="exp-stack-tag">Kubernetes</span><span class="exp-stack-tag">Docker</span>
-            <span class="exp-stack-tag">CI/CD</span><span class="exp-stack-tag">Microservices</span>
-          </div>
+          <div class="exp-stack"><span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Kotlin</span><span class="exp-stack-tag">Spring Boot</span><span class="exp-stack-tag">Kafka</span><span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">Redis</span><span class="exp-stack-tag">Kubernetes</span><span class="exp-stack-tag">Docker</span><span class="exp-stack-tag">CI/CD</span><span class="exp-stack-tag">Microservices</span></div>
         </div>
       </div>
 
       <div class="exp-item reveal d100">
         <div class="exp-dot"></div>
         <div class="glass exp-card">
-          <div class="exp-header">
-            <div class="exp-role">Senior Software Engineering Manager</div>
-            <div class="exp-period">Aug 2023 – Oct 2025</div>
-          </div>
-          <div class="exp-company">
-            <div class="exp-company-dot"></div>
-            Innotech · Enterprise Low-code / No-code Platform
-          </div>
-          <p class="exp-summary">Led engineering for an enterprise platform focused on architecture modelling, BPMN/UML and system design tooling.</p>
+          <div class="exp-header"><div class="exp-role" data-t="exp2.role">Senior Software Engineering Manager</div><div class="exp-period">Aug 2023 – Oct 2025</div></div>
+          <div class="exp-company"><div class="exp-company-dot"></div><span data-t="exp2.company">Innotech · Enterprise Low-code / No-code Platform</span></div>
+          <p class="exp-summary" data-t="exp2.summary">Led engineering for an enterprise platform focused on architecture modelling, BPMN/UML and system design tooling.</p>
           <ul class="exp-points">
-            <li>Orchestrated delivery across <strong>3 parallel engineering streams</strong> — backend, QA, and stakeholders simultaneously.</li>
-            <li>Maintained roadmap execution and continuity following an abrupt Product Owner transition mid-delivery.</li>
-            <li>Reduced operational load from <strong>100% to 70%</strong> by reorganising engineering processes without sacrificing throughput.</li>
-            <li>Defined technical strategy on scalability, maintainability and quality; contributed to CI/CD and architecture standards.</li>
-            <li>Participated in hiring, mentoring and engineering culture development.</li>
+            <li data-t="exp2.p1">Orchestrated delivery across <strong>3 parallel engineering streams</strong> — backend, QA, and stakeholders simultaneously.</li>
+            <li data-t="exp2.p2">Maintained roadmap execution and continuity following an abrupt Product Owner transition mid-delivery.</li>
+            <li data-t="exp2.p3">Reduced operational load from <strong>100% to 70%</strong> by reorganising engineering processes without sacrificing throughput.</li>
+            <li data-t="exp2.p4">Defined technical strategy on scalability, maintainability and quality; contributed to CI/CD and architecture standards.</li>
+            <li data-t="exp2.p5">Participated in hiring, mentoring and engineering culture development.</li>
           </ul>
-          <div class="exp-stack">
-            <span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Kotlin</span>
-            <span class="exp-stack-tag">Spring Boot</span><span class="exp-stack-tag">PostgreSQL</span>
-            <span class="exp-stack-tag">MongoDB</span><span class="exp-stack-tag">Kafka</span>
-            <span class="exp-stack-tag">Kubernetes</span><span class="exp-stack-tag">Docker</span>
-            <span class="exp-stack-tag">CI/CD</span><span class="exp-stack-tag">Microservices</span>
-          </div>
+          <div class="exp-stack"><span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Kotlin</span><span class="exp-stack-tag">Spring Boot</span><span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">MongoDB</span><span class="exp-stack-tag">Kafka</span><span class="exp-stack-tag">Kubernetes</span><span class="exp-stack-tag">Docker</span><span class="exp-stack-tag">CI/CD</span><span class="exp-stack-tag">Microservices</span></div>
         </div>
       </div>
 
       <div class="exp-item reveal d200">
         <div class="exp-dot"></div>
         <div class="glass exp-card">
-          <div class="exp-header">
-            <div class="exp-role">Engineering Manager</div>
-            <div class="exp-period">Aug 2021 – Aug 2023</div>
-          </div>
-          <div class="exp-company">
-            <div class="exp-company-dot"></div>
-            Senla · Logistics, CRM &amp; Industrial Domains
-          </div>
-          <p class="exp-summary">Led backend engineering teams delivering custom enterprise software across logistics, CRM and industrial domains.</p>
+          <div class="exp-header"><div class="exp-role" data-t="exp3.role">Engineering Manager</div><div class="exp-period">Aug 2021 – Aug 2023</div></div>
+          <div class="exp-company"><div class="exp-company-dot"></div><span data-t="exp3.company">Senla · Logistics, CRM &amp; Industrial Domains</span></div>
+          <p class="exp-summary" data-t="exp3.summary">Led backend engineering teams delivering custom enterprise software across logistics, CRM and industrial domains.</p>
           <ul class="exp-points">
-            <li>Designed and implemented distributed backend services and scalable microservice architectures for production.</li>
-            <li>Delivered production-ready logistics and product-matching systems on time and to specification.</li>
-            <li>Reduced delivery timelines on SMB CRM by streamlining workflows and removing bottlenecks.</li>
-            <li>Introduced code review standards and engineering quality practices; drove technical hiring and mentoring.</li>
+            <li data-t="exp3.p1">Designed and implemented distributed backend services and scalable microservice architectures for production.</li>
+            <li data-t="exp3.p2">Delivered production-ready logistics and product-matching systems on time and to specification.</li>
+            <li data-t="exp3.p3">Reduced delivery timelines on SMB CRM by streamlining workflows and removing bottlenecks.</li>
+            <li data-t="exp3.p4">Introduced code review standards and engineering quality practices; drove technical hiring and mentoring.</li>
           </ul>
-          <div class="exp-stack">
-            <span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Spring Boot</span>
-            <span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">Kafka</span>
-            <span class="exp-stack-tag">RabbitMQ</span><span class="exp-stack-tag">Docker</span>
-            <span class="exp-stack-tag">Kubernetes</span><span class="exp-stack-tag">CI/CD</span>
-          </div>
+          <div class="exp-stack"><span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Spring Boot</span><span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">Kafka</span><span class="exp-stack-tag">RabbitMQ</span><span class="exp-stack-tag">Docker</span><span class="exp-stack-tag">Kubernetes</span><span class="exp-stack-tag">CI/CD</span></div>
         </div>
       </div>
 
       <div class="exp-item reveal d300">
         <div class="exp-dot"></div>
         <div class="glass exp-card">
-          <div class="exp-header">
-            <div class="exp-role">Senior Java Software Engineer</div>
-            <div class="exp-period">Jan 2021 – Jul 2021</div>
-          </div>
-          <div class="exp-company">
-            <div class="exp-company-dot"></div>
-            RT Labs · Government Digital Systems
-          </div>
-          <p class="exp-summary">Developed backend services and integrations for large-scale digital government systems.</p>
+          <div class="exp-header"><div class="exp-role" data-t="exp4.role">Senior Java Software Engineer</div><div class="exp-period">Jan 2021 – Jul 2021</div></div>
+          <div class="exp-company"><div class="exp-company-dot"></div><span data-t="exp4.company">RT Labs · Government Digital Systems</span></div>
+          <p class="exp-summary" data-t="exp4.summary">Developed backend services and integrations for large-scale digital government systems.</p>
           <ul class="exp-points">
-            <li>Built backend services for a digital regulation constructor and unified government control registry at enterprise scale.</li>
-            <li>Contributed to architecture discussions for critical public-sector platforms.</li>
+            <li data-t="exp4.p1">Built backend services for a digital regulation constructor and unified government control registry at enterprise scale.</li>
+            <li data-t="exp4.p2">Contributed to architecture discussions for critical public-sector platforms.</li>
           </ul>
-          <div class="exp-stack">
-            <span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Spring Framework</span>
-            <span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">REST APIs</span>
-            <span class="exp-stack-tag">Microservices</span>
-          </div>
+          <div class="exp-stack"><span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Spring Framework</span><span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">REST APIs</span><span class="exp-stack-tag">Microservices</span></div>
         </div>
       </div>
 
       <div class="exp-item reveal d100">
         <div class="exp-dot"></div>
         <div class="glass exp-card">
-          <div class="exp-header">
-            <div class="exp-role">Java Developer</div>
-            <div class="exp-period">Jul 2018 – Dec 2020</div>
-          </div>
-          <div class="exp-company">
-            <div class="exp-company-dot"></div>
-            Moscow Regional Centre for ICT · Public Sector
-          </div>
-          <p class="exp-summary">Developed backend services for regional digital government platforms and citizen services systems.</p>
+          <div class="exp-header"><div class="exp-role" data-t="exp5.role">Java Developer</div><div class="exp-period">Jul 2018 – Dec 2020</div></div>
+          <div class="exp-company"><div class="exp-company-dot"></div><span data-t="exp5.company">Moscow Regional Centre for ICT · Public Sector</span></div>
+          <p class="exp-summary" data-t="exp5.summary">Developed backend services for regional digital government platforms and citizen services systems.</p>
           <ul class="exp-points">
-            <li>Built integrations enabling interdepartmental communication and document exchange for public-sector systems.</li>
-            <li>Contributed to migration of citizen-facing services into digital channels.</li>
-            <li>Designed backend microservices and integration modules for high-availability government platforms.</li>
+            <li data-t="exp5.p1">Built integrations enabling interdepartmental communication and document exchange for public-sector systems.</li>
+            <li data-t="exp5.p2">Contributed to migration of citizen-facing services into digital channels.</li>
+            <li data-t="exp5.p3">Designed backend microservices and integration modules for high-availability government platforms.</li>
           </ul>
-          <div class="exp-stack">
-            <span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Spring Framework</span>
-            <span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">SOAP/REST APIs</span>
-            <span class="exp-stack-tag">Microservices</span>
-          </div>
+          <div class="exp-stack"><span class="exp-stack-tag">Java</span><span class="exp-stack-tag">Spring Framework</span><span class="exp-stack-tag">PostgreSQL</span><span class="exp-stack-tag">SOAP/REST APIs</span><span class="exp-stack-tag">Microservices</span></div>
         </div>
       </div>
 
@@ -944,41 +847,21 @@ footer a:hover{color:var(--highlight)}
     <div class="glass channel-wrap reveal">
       <div class="channel-inner">
         <div class="ch-left">
-          <div class="ch-badge">✦ Writing</div>
+          <div class="ch-badge" data-t="ch.badge">✦ Writing</div>
           <h2 class="ch-title">LeadTheCode</h2>
-          <p class="ch-desc">
-            A Telegram channel for engineers who want to grow beyond their IDE. Real insights on software architecture, engineering leadership, technical decision-making, and what it actually takes to become a senior engineer people trust.
-          </p>
-          <a href="https://t.me/leadthecode" target="_blank" rel="noopener" class="ch-cta">
-            Join the channel
+          <p class="ch-desc" data-t="ch.desc">A Telegram channel for engineers who want to grow beyond their IDE. Real insights on software architecture, engineering leadership, technical decision-making, and what it actually takes to become a senior engineer people trust.</p>
+          <a href="https://t.me/leadthecode" target="_blank" rel="noopener" class="ch-cta mag-btn">
+            <span data-t="ch.cta">Join the channel</span>
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
         <div class="ch-topics">
-          <div class="ch-topic">
-            <div class="ch-topic-icon">🏗️</div>
-            <div class="ch-topic-text"><strong>Architecture Decisions</strong>Trade-off analysis, system design, real patterns from production</div>
-          </div>
-          <div class="ch-topic">
-            <div class="ch-topic-icon">👥</div>
-            <div class="ch-topic-text"><strong>Engineering Leadership</strong>1:1 frameworks, team building, navigating org dynamics</div>
-          </div>
-          <div class="ch-topic">
-            <div class="ch-topic-icon">📈</div>
-            <div class="ch-topic-text"><strong>Career Growth</strong>From IC to lead — how to actually level up</div>
-          </div>
-          <div class="ch-topic">
-            <div class="ch-topic-icon">🤖</div>
-            <div class="ch-topic-text"><strong>AI in Engineering</strong>Practical AI adoption, tooling, productivity without the hype</div>
-          </div>
-          <div class="ch-topic">
-            <div class="ch-topic-icon">🔧</div>
-            <div class="ch-topic-text"><strong>Tech Debt &amp; Quality</strong>Sustainable velocity — how to pay down debt without stopping</div>
-          </div>
-          <div class="ch-topic">
-            <div class="ch-topic-icon">📊</div>
-            <div class="ch-topic-text"><strong>DORA &amp; Metrics</strong>Measuring what matters, not what's easy to measure</div>
-          </div>
+          <div class="ch-topic"><div class="ch-topic-icon">🏗️</div><div class="ch-topic-text"><strong data-t="ch.t1.title">Architecture Decisions</strong><span data-t="ch.t1.desc">Trade-off analysis, system design, real patterns from production</span></div></div>
+          <div class="ch-topic"><div class="ch-topic-icon">👥</div><div class="ch-topic-text"><strong data-t="ch.t2.title">Engineering Leadership</strong><span data-t="ch.t2.desc">1:1 frameworks, team building, navigating org dynamics</span></div></div>
+          <div class="ch-topic"><div class="ch-topic-icon">📈</div><div class="ch-topic-text"><strong data-t="ch.t3.title">Career Growth</strong><span data-t="ch.t3.desc">From IC to lead — how to actually level up</span></div></div>
+          <div class="ch-topic"><div class="ch-topic-icon">🤖</div><div class="ch-topic-text"><strong data-t="ch.t4.title">AI in Engineering</strong><span data-t="ch.t4.desc">Practical AI adoption, tooling, productivity without the hype</span></div></div>
+          <div class="ch-topic"><div class="ch-topic-icon">🔧</div><div class="ch-topic-text"><strong data-t="ch.t5.title">Tech Debt &amp; Quality</strong><span data-t="ch.t5.desc">Sustainable velocity — paying down debt without stopping</span></div></div>
+          <div class="ch-topic"><div class="ch-topic-icon">📊</div><div class="ch-topic-text"><strong data-t="ch.t6.title">DORA &amp; Metrics</strong><span data-t="ch.t6.desc">Measuring what matters, not what's easy to measure</span></div></div>
         </div>
       </div>
     </div>
@@ -988,19 +871,11 @@ footer a:hover{color:var(--highlight)}
 <!-- EDUCATION -->
 <section id="education" style="padding-top:0">
   <div class="container">
-    <p class="section-tag reveal">Academic background</p>
-    <h2 class="section-title reveal">Education</h2>
+    <p class="section-tag reveal" data-t="edu.tag">Academic background</p>
+    <h2 class="section-title reveal" data-t="edu.title">Education</h2>
     <div class="edu-grid">
-      <div class="glass edu-card reveal d100">
-        <div class="edu-icon">🎓</div>
-        <div class="edu-school">Higher School of Economics (HSE)</div>
-        <div class="edu-field">Applied Mathematics</div>
-      </div>
-      <div class="glass edu-card reveal d200">
-        <div class="edu-icon">🎓</div>
-        <div class="edu-school">South Ural State Humanitarian Pedagogical University</div>
-        <div class="edu-field">Computer Science &amp; Engineering</div>
-      </div>
+      <div class="glass edu-card reveal d100"><div class="edu-icon">🎓</div><div class="edu-school" data-t="edu1.school">Higher School of Economics (HSE)</div><div class="edu-field" data-t="edu1.field">Applied Mathematics</div></div>
+      <div class="glass edu-card reveal d200"><div class="edu-icon">🎓</div><div class="edu-school" data-t="edu2.school">South Ural State Humanitarian Pedagogical University</div><div class="edu-field" data-t="edu2.field">Computer Science &amp; Engineering</div></div>
     </div>
   </div>
 </section>
@@ -1009,18 +884,18 @@ footer a:hover{color:var(--highlight)}
 <section id="contact">
   <div class="container">
     <div class="glass contact-box reveal">
-      <h2 class="contact-title">Let's build something great.</h2>
-      <p class="contact-sub">Engineering leadership, technical consulting, or just a good conversation about distributed systems.</p>
+      <h2 class="contact-title" data-t="contact.title">Let's build something great.</h2>
+      <p class="contact-sub" data-t="contact.sub">Engineering leadership, technical consulting, or just a good conversation about distributed systems.</p>
       <div class="contact-links">
-        <a href="mailto:denis.grinshpun@gmail.com" class="cl-btn primary cl-btn-email">
+        <a href="mailto:denis.grinshpun@gmail.com" class="cl-btn primary cl-btn-email mag-btn">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Send an email
+          <span data-t="contact.btn.email">Send an email</span>
         </a>
-        <a href="https://t.me/grinshpun_denis" target="_blank" rel="noopener" class="cl-btn cl-btn-tg">
+        <a href="https://t.me/grinshpun_denis" target="_blank" rel="noopener" class="cl-btn cl-btn-tg mag-btn">
           <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           Telegram
         </a>
-        <a href="https://linkedin.com/in/denis-grinshpun" target="_blank" rel="noopener" class="cl-btn cl-btn-li">
+        <a href="https://linkedin.com/in/denis-grinshpun" target="_blank" rel="noopener" class="cl-btn cl-btn-li mag-btn">
           <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           LinkedIn
         </a>
@@ -1031,104 +906,193 @@ footer a:hover{color:var(--highlight)}
 
 <footer>
   <span>© 2026 Denis Grinshpun</span>
-  <span>Engineering Manager · Technical Lead</span>
+  <span data-t="footer.role">Engineering Manager · Technical Lead</span>
   <a href="https://t.me/leadthecode" target="_blank" rel="noopener">✦ LeadTheCode</a>
 </footer>
 
 </div><!-- /page-wrap -->
 
 <script>
-/* ── CANVAS BACKGROUND ── */
+/* ══════════════════════════════════════════
+   TRANSLATIONS
+══════════════════════════════════════════ */
+const STRINGS={en:{"nav.expertise":"Expertise","nav.career":"Career","nav.channel":"Channel","nav.contact":"Contact","nav.cta":"Get in touch","hero.status":"Open to remote & relocation","hero.title":"Engineering Manager · Technical Lead · Platform Architect","hero.summary":"Engineering leader with 8+ years architecting distributed systems and driving high-impact delivery across FinTech and enterprise. I combine deep backend expertise with pragmatic leadership — aligning engineering delivery with business outcomes, at pace.","hero.btn.career":"View career","hero.btn.email":"Write to me","metric.years":"Years","metric.industries":"Industries","metric.ttm":"TTM achieved","metric.streams":"Parallel streams","card.role":"Senior Engineering Manager","contact.email":"Email","contact.channel":"Channel","about.tag":"Core competencies","about.title":"What I bring to the table","comp.lead.title":"Leadership","comp.lead.desc":"Engineering management, technical strategy, stakeholder alignment, 1:1s, growth planning at team scale.","comp.arch.title":"Architecture","comp.arch.desc":"Distributed systems, microservices, event-driven design, platform engineering for high-load production.","comp.delivery.title":"Delivery","comp.delivery.desc":"Agile, DORA metrics, CI/CD, cross-team coordination. Proven: TTM from weeks to under 1 day.","comp.backend.title":"Backend Engineering","comp.backend.desc":"Java, Kotlin, Spring Boot/Cloud, REST APIs, high-load systems — hands-on, not just advisory.","comp.data.title":"Data & Messaging","comp.data.desc":"PostgreSQL, MongoDB, Redis, Cassandra, Kafka, RabbitMQ — the full backend data stack.","comp.infra.title":"Infrastructure","comp.infra.desc":"Kubernetes, Docker, CI/CD pipelines, infrastructure automation for scalable, reliable deployments.","comp.people.title":"People","comp.people.desc":"Mentoring, hiring, engineering culture — building T-shaped & M-shaped engineers who scale.","comp.ai.title":"AI Practices","comp.ai.desc":"AI-assisted engineering, dev standards, productivity tooling — shipping the future, responsibly.","stack.lang":"Primary languages & frameworks","stack.data":"Messaging & data","stack.infra":"Infrastructure & tooling","exp.tag":"Track record","exp.title":"Career","exp1.role":"Senior Software Engineering Manager","exp1.company":"Raiffeisen Bank · FinTech / SME Onboarding","exp1.summary":"Led cross-functional engineering team responsible for customer onboarding and account opening flows in the SME FinTech domain.","exp1.p1":"Slashed time-to-market to <strong>under 1 day</strong> through delivery workflow optimisation and process redesign.","exp1.p2":"Pioneered <strong>AI-assisted engineering practices</strong> and internal development standards, lifting team productivity.","exp1.p3":"Drove architecture governance, technical debt reduction and quality improvements as part of technical strategy.","exp1.p4":"Improved delivery predictability by implementing <strong>DORA metrics</strong> and continuous feedback loops.","exp1.p5":"Ran 1:1s, mentoring and growth planning; contributed to T-shaped & M-shaped engineering culture.","exp2.role":"Senior Software Engineering Manager","exp2.company":"Innotech · Enterprise Low-code / No-code Platform","exp2.summary":"Led engineering for an enterprise platform focused on architecture modelling, BPMN/UML and system design tooling.","exp2.p1":"Orchestrated delivery across <strong>3 parallel engineering streams</strong> — backend, QA, and stakeholders simultaneously.","exp2.p2":"Maintained roadmap execution and continuity following an abrupt Product Owner transition mid-delivery.","exp2.p3":"Reduced operational load from <strong>100% to 70%</strong> by reorganising engineering processes without sacrificing throughput.","exp2.p4":"Defined technical strategy on scalability, maintainability and quality; contributed to CI/CD and architecture standards.","exp2.p5":"Participated in hiring, mentoring and engineering culture development.","exp3.role":"Engineering Manager","exp3.company":"Senla · Logistics, CRM & Industrial Domains","exp3.summary":"Led backend engineering teams delivering custom enterprise software across logistics, CRM and industrial domains.","exp3.p1":"Designed and implemented distributed backend services and scalable microservice architectures for production.","exp3.p2":"Delivered production-ready logistics and product-matching systems on time and to specification.","exp3.p3":"Reduced delivery timelines on SMB CRM by streamlining workflows and removing bottlenecks.","exp3.p4":"Introduced code review standards and engineering quality practices; drove technical hiring and mentoring.","exp4.role":"Senior Java Software Engineer","exp4.company":"RT Labs · Government Digital Systems","exp4.summary":"Developed backend services and integrations for large-scale digital government systems.","exp4.p1":"Built backend services for a digital regulation constructor and unified government control registry at enterprise scale.","exp4.p2":"Contributed to architecture discussions for critical public-sector platforms.","exp5.role":"Java Developer","exp5.company":"Moscow Regional Centre for ICT · Public Sector","exp5.summary":"Developed backend services for regional digital government platforms and citizen services systems.","exp5.p1":"Built integrations enabling interdepartmental communication and document exchange for public-sector systems.","exp5.p2":"Contributed to migration of citizen-facing services into digital channels.","exp5.p3":"Designed backend microservices and integration modules for high-availability government platforms.","ch.badge":"✦ Writing","ch.desc":"A Telegram channel for engineers who want to grow beyond their IDE. Real insights on software architecture, engineering leadership, technical decision-making, and what it actually takes to become a senior engineer people trust.","ch.cta":"Join the channel","ch.t1.title":"Architecture Decisions","ch.t1.desc":"Trade-off analysis, system design, real patterns from production","ch.t2.title":"Engineering Leadership","ch.t2.desc":"1:1 frameworks, team building, navigating org dynamics","ch.t3.title":"Career Growth","ch.t3.desc":"From IC to lead — how to actually level up","ch.t4.title":"AI in Engineering","ch.t4.desc":"Practical AI adoption, tooling, productivity without the hype","ch.t5.title":"Tech Debt & Quality","ch.t5.desc":"Sustainable velocity — paying down debt without stopping","ch.t6.title":"DORA & Metrics","ch.t6.desc":"Measuring what matters, not what's easy to measure","edu.tag":"Academic background","edu.title":"Education","edu1.school":"Higher School of Economics (HSE)","edu1.field":"Applied Mathematics","edu2.school":"South Ural State Humanitarian Pedagogical University","edu2.field":"Computer Science & Engineering","contact.title":"Let's build something great.","contact.sub":"Engineering leadership, technical consulting, or just a good conversation about distributed systems.","contact.btn.email":"Send an email","footer.role":"Engineering Manager · Technical Lead"},ru:{"nav.expertise":"Экспертиза","nav.career":"Карьера","nav.channel":"Канал","nav.contact":"Контакт","nav.cta":"Написать","hero.status":"Открыт к удалённой работе и релокации","hero.title":"Инженерный менеджер · Технический лид · Platform Engineering","hero.summary":"Инженерный лидер с 8+ годами опыта проектирования распределённых систем и управления высокоэффективными командами в FinTech и корпоративных доменах. Сочетаю глубокую техническую экспертизу с прагматичным менеджментом — выстраиваю инженерную доставку под бизнес-результаты.","hero.btn.career":"Посмотреть карьеру","hero.btn.email":"Написать мне","metric.years":"Лет опыта","metric.industries":"Индустрии","metric.ttm":"Достигнутый TTM","metric.streams":"Параллельных треков","card.role":"Senior Engineering Manager","contact.email":"Почта","contact.channel":"Канал","about.tag":"Ключевые компетенции","about.title":"Что я привношу в команду","comp.lead.title":"Лидерство","comp.lead.desc":"Engineering management, техническая стратегия, работа со стейкхолдерами, 1:1, планирование роста.","comp.arch.title":"Архитектура","comp.arch.desc":"Распределённые системы, микросервисы, event-driven дизайн, platform engineering для высоких нагрузок.","comp.delivery.title":"Доставка","comp.delivery.desc":"Agile, DORA-метрики, CI/CD, координация между командами. Результат: TTM с недель до менее 1 дня.","comp.backend.title":"Backend-разработка","comp.backend.desc":"Java, Kotlin, Spring Boot/Cloud, REST API, высоконагруженные системы — руками, не только на словах.","comp.data.title":"Данные и очереди","comp.data.desc":"PostgreSQL, MongoDB, Redis, Cassandra, Kafka, RabbitMQ — полный backend data stack.","comp.infra.title":"Инфраструктура","comp.infra.desc":"Kubernetes, Docker, CI/CD-пайплайны, инфраструктурная автоматизация для надёжных развёртываний.","comp.people.title":"Люди","comp.people.desc":"Менторство, найм, инженерная культура — выращиваю T-shaped и M-shaped инженеров.","comp.ai.title":"AI-практики","comp.ai.desc":"AI-assisted engineering, внутренние стандарты разработки, инструменты продуктивности.","stack.lang":"Основные языки и фреймворки","stack.data":"Очереди и хранилища","stack.infra":"Инфраструктура и инструменты","exp.tag":"Послужной список","exp.title":"Карьера","exp1.role":"Senior Software Engineering Manager","exp1.company":"Raiffeisen Bank · FinTech / онбординг МСБ","exp1.summary":"Руководил кросс-функциональной командой, отвечавшей за онбординг клиентов и открытие счетов в SME FinTech-домене.","exp1.p1":"Сократил time-to-market до <strong>менее 1 дня</strong> за счёт оптимизации процессов доставки и реинжиниринга workflow.","exp1.p2":"Внедрил <strong>AI-assisted engineering</strong> и внутренние стандарты разработки, повысив продуктивность команды.","exp1.p3":"Развивал архитектурное управление, снижение техдолга и качество инженерии в рамках технической стратегии.","exp1.p4":"Повысил предсказуемость доставки, внедрив <strong>DORA-метрики</strong> и петли непрерывной обратной связи.","exp1.p5":"Проводил 1:1, менторинг и планирование роста; способствовал переходу к T-shaped и M-shaped культуре.","exp2.role":"Senior Software Engineering Manager","exp2.company":"Innotech · Enterprise Low-code / No-code платформа","exp2.summary":"Руководил разработкой корпоративной платформы для моделирования архитектуры, BPMN/UML и системного проектирования.","exp2.p1":"Координировал доставку в <strong>3 параллельных инженерных потоках</strong> — backend, QA и работа со стейкхолдерами одновременно.","exp2.p2":"Обеспечил выполнение роадмапа и непрерывность после внезапной смены Product Owner в середине цикла.","exp2.p3":"Снизил операционную нагрузку с <strong>100% до 70%</strong> через реорганизацию процессов без потери throughput.","exp2.p4":"Определил техническую стратегию по масштабируемости и качеству; вносил вклад в CI/CD и архитектурные стандарты.","exp2.p5":"Участвовал в найме, менторинге и развитии инженерной культуры.","exp3.role":"Engineering Manager","exp3.company":"Senla · Логистика, CRM и промышленные домены","exp3.summary":"Руководил backend-командами, создававшими кастомное корпоративное ПО в логистике, CRM и промышленности.","exp3.p1":"Проектировал и реализовывал распределённые backend-сервисы и масштабируемые микросервисные архитектуры.","exp3.p2":"Вывел в продакшн системы управления логистикой и product-matching в срок и по спецификации.","exp3.p3":"Сократил сроки доставки для SMB CRM за счёт оптимизации workflow и устранения узких мест.","exp3.p4":"Ввёл стандарты code review и инженерного качества; участвовал в техническом найме и менторинге.","exp4.role":"Senior Java Software Engineer","exp4.company":"RT Labs · Государственные цифровые системы","exp4.summary":"Разрабатывал backend-сервисы и интеграции для масштабных систем электронного правительства.","exp4.p1":"Создал backend для конструктора цифровой регуляторики и единого реестра государственного контроля.","exp4.p2":"Участвовал в архитектурных обсуждениях критических платформ государственного сектора.","exp5.role":"Java Developer","exp5.company":"Московский областной центр ИКТ · Государственный сектор","exp5.summary":"Разрабатывал backend-сервисы для региональных платформ электронного правительства и сервисов для граждан.","exp5.p1":"Разработал интеграции для межведомственного взаимодействия и электронного документооборота.","exp5.p2":"Участвовал в переводе государственных услуг в цифровые каналы.","exp5.p3":"Проектировал микросервисы и интеграционные модули для высокодоступных государственных платформ.","ch.badge":"✦ Авторский канал","ch.desc":"Telegram-канал для инженеров, которые хотят расти за пределами IDE. Реальные инсайты о программной архитектуре, инженерном менеджменте, техническом принятии решений и том, что на самом деле нужно, чтобы стать старшим инженером, которому доверяют.","ch.cta":"Присоединиться к каналу","ch.t1.title":"Архитектурные решения","ch.t1.desc":"Анализ компромиссов, проектирование систем, реальные паттерны из продакшна","ch.t2.title":"Инженерное лидерство","ch.t2.desc":"Фреймворки 1:1, построение команд, навигация в организационных динамиках","ch.t3.title":"Карьерный рост","ch.t3.desc":"От IC до лида — как реально прокачаться","ch.t4.title":"AI в инженерии","ch.t4.desc":"Практическое внедрение AI, инструменты, продуктивность без хайпа","ch.t5.title":"Техдолг и качество","ch.t5.desc":"Устойчивая скорость — как гасить долг, не останавливаясь","ch.t6.title":"DORA и метрики","ch.t6.desc":"Измерять то, что важно, а не то, что легко измерить","edu.tag":"Образование","edu.title":"Учёба","edu1.school":"Высшая школа экономики (НИУ ВШЭ)","edu1.field":"Прикладная математика","edu2.school":"Южно-Уральский государственный гуманитарно-педагогический университет","edu2.field":"Компьютерные науки и инженерия","contact.title":"Давайте создадим что-то значимое.","contact.sub":"Инженерное лидерство, технический консалтинг или просто хороший разговор о распределённых системах.","contact.btn.email":"Написать письмо","footer.role":"Engineering Manager · Technical Lead"}};
+
+let currentLang='en';
+function applyLang(lang){
+  const s=STRINGS[lang];
+  document.body.classList.add('lang-switching');
+  setTimeout(()=>{
+    document.querySelectorAll('[data-t]').forEach(el=>{
+      const k=el.getAttribute('data-t');
+      if(s[k]!==undefined)el.innerHTML=s[k];
+    });
+    document.documentElement.lang=lang;
+    document.title=lang==='ru'?'Денис Гриншпун — Engineering Manager':'Denis Grinshpun — Engineering Manager';
+    document.body.classList.remove('lang-switching');
+  },220);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.getAttribute('data-lang')===lang));
+  currentLang=lang;
+  localStorage.setItem('lang',lang);
+}
+document.querySelectorAll('.lang-btn').forEach(b=>{
+  b.addEventListener('click',()=>{ const l=b.getAttribute('data-lang'); if(l!==currentLang)applyLang(l); });
+});
+const savedLang=localStorage.getItem('lang');
+if(savedLang&&savedLang!=='en')applyLang(savedLang);
+
+/* ══════════════════════════════════════════
+   SCRAMBLE TEXT EFFECT
+══════════════════════════════════════════ */
+const CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&';
+
+function scramble(el, target, duration=900, delay=0){
+  // For gradient text we need to set text content, not innerHTML
+  // Temporarily disable gradient clip during scramble for visibility, restore after
+  let start=null;
+  const totalFrames = Math.floor(duration/30);
+
+  setTimeout(()=>{
+    el.style.opacity='1';
+    let frame=0;
+    function tick(){
+      frame++;
+      const progress=frame/totalFrames;
+      const resolvedCount=Math.floor(progress*target.length);
+      let text='';
+      for(let i=0;i<target.length;i++){
+        if(i<resolvedCount){
+          text+=target[i];
+        } else {
+          text+=CHARS[Math.floor(Math.random()*CHARS.length)];
+        }
+      }
+      el.textContent=text;
+      if(frame<totalFrames){
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent=target;
+      }
+    }
+    requestAnimationFrame(tick);
+  }, delay);
+}
+
+// Fire scramble after page load
+window.addEventListener('load',()=>{
+  const first=document.getElementById('scramble-first');
+  const last=document.getElementById('scramble-last');
+  if(first) scramble(first,'Denis',800,300);
+  if(last)  scramble(last,'Grinshpun',900,480);
+});
+
+/* ══════════════════════════════════════════
+   MAGNETIC BUTTONS
+══════════════════════════════════════════ */
+function initMagnetic(){
+  // Only on non-touch devices
+  if(window.matchMedia('(hover:none)').matches)return;
+  document.querySelectorAll('.mag-btn,.nav-cta').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{
+      const r=btn.getBoundingClientRect();
+      const cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const dx=e.clientX-cx, dy=e.clientY-cy;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      const maxDist=Math.max(r.width,r.height)*0.9;
+      if(dist<maxDist){
+        const pull=0.38;
+        btn.style.transform=`translate(${dx*pull}px,${dy*pull}px)`;
+      }
+    });
+    btn.addEventListener('mouseleave',()=>{
+      btn.style.transform='translate(0,0)';
+      btn.style.transition='transform .4s cubic-bezier(.23,1,.32,1)';
+      setTimeout(()=>btn.style.transition='',400);
+    });
+    btn.addEventListener('mouseenter',()=>{
+      btn.style.transition='transform .15s cubic-bezier(.23,1,.32,1)';
+    });
+  });
+}
+initMagnetic();
+
+/* ══════════════════════════════════════════
+   MOBILE HAMBURGER MENU
+══════════════════════════════════════════ */
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+let menuOpen=false;
+
+function toggleMenu(force){
+  menuOpen = force !== undefined ? force : !menuOpen;
+  hamburger.classList.toggle('open',menuOpen);
+  mobileMenu.classList.toggle('open',menuOpen);
+  document.body.style.overflow=menuOpen?'hidden':'';
+}
+
+hamburger.addEventListener('click',()=>toggleMenu());
+
+// Close on link click
+document.querySelectorAll('[data-close-menu]').forEach(a=>{
+  a.addEventListener('click',()=>toggleMenu(false));
+});
+
+// Close on outside tap
+mobileMenu.addEventListener('click',e=>{
+  if(e.target===mobileMenu)toggleMenu(false);
+});
+
+/* ══════════════════════════════════════════
+   CANVAS BACKGROUND
+══════════════════════════════════════════ */
 (function(){
   const canvas=document.getElementById('bg-canvas');
   const ctx=canvas.getContext('2d');
   let W,H,dots=[];
-
-  function resize(){
-    W=canvas.width=window.innerWidth;
-    H=canvas.height=window.innerHeight;
-  }
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
   resize();
-  window.addEventListener('resize',()=>{resize();initDots()});
-
+  window.addEventListener('resize',()=>{resize();initDots();});
   function initDots(){
     dots=[];
     const n=Math.floor((W*H)/22000);
-    for(let i=0;i<n;i++){
-      dots.push({
-        x:Math.random()*W,y:Math.random()*H,
-        vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,
-        r:Math.random()*1.4+.3,
-        o:Math.random()*.5+.15,
-      });
-    }
+    for(let i=0;i<n;i++) dots.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.4+.3,o:Math.random()*.5+.15});
   }
   initDots();
-
-  const LINK_DIST=110;
-  const mousePos={x:-9999,y:-9999};
-  document.addEventListener('mousemove',e=>{mousePos.x=e.clientX;mousePos.y=e.clientY});
-
+  const LINK=110;
+  const mouse={x:-9999,y:-9999};
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
   function draw(){
     ctx.clearRect(0,0,W,H);
-
-    // subtle grid
-    ctx.strokeStyle='rgba(79,143,255,0.03)';
-    ctx.lineWidth=1;
-    const gsize=60;
-    for(let x=0;x<W;x+=gsize){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
-    for(let y=0;y<H;y+=gsize){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-
-    // dots & connections
+    ctx.strokeStyle='rgba(79,143,255,0.03)';ctx.lineWidth=1;
+    const g=60;
+    for(let x=0;x<W;x+=g){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=g){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
     dots.forEach(d=>{
       d.x+=d.vx;d.y+=d.vy;
-      if(d.x<0||d.x>W)d.vx*=-1;
-      if(d.y<0||d.y>H)d.vy*=-1;
-
-      // mouse attraction
-      const mdx=mousePos.x-d.x,mdy=mousePos.y-d.y;
-      const mdist=Math.sqrt(mdx*mdx+mdy*mdy);
-      if(mdist<180){const f=.00018*(180-mdist);d.vx+=mdx*f;d.vy+=mdy*f}
-
-      ctx.beginPath();
-      ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(79,143,255,${d.o})`;
-      ctx.fill();
+      if(d.x<0||d.x>W)d.vx*=-1;if(d.y<0||d.y>H)d.vy*=-1;
+      const mdx=mouse.x-d.x,mdy=mouse.y-d.y,md=Math.sqrt(mdx*mdx+mdy*mdy);
+      if(md<180){const f=.00018*(180-md);d.vx+=mdx*f;d.vy+=mdy*f;}
+      ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(79,143,255,${d.o})`;ctx.fill();
     });
-
-    for(let i=0;i<dots.length;i++){
-      for(let j=i+1;j<dots.length;j++){
-        const dx=dots[i].x-dots[j].x,dy=dots[i].y-dots[j].y;
-        const dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<LINK_DIST){
-          const alpha=(.4*(1-dist/LINK_DIST))*.6;
-          ctx.beginPath();
-          ctx.moveTo(dots[i].x,dots[i].y);
-          ctx.lineTo(dots[j].x,dots[j].y);
-          ctx.strokeStyle=`rgba(79,143,255,${alpha})`;
-          ctx.lineWidth=.6;
-          ctx.stroke();
-        }
-      }
+    for(let i=0;i<dots.length;i++)for(let j=i+1;j<dots.length;j++){
+      const dx=dots[i].x-dots[j].x,dy=dots[i].y-dots[j].y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<LINK){ctx.beginPath();ctx.moveTo(dots[i].x,dots[i].y);ctx.lineTo(dots[j].x,dots[j].y);ctx.strokeStyle=`rgba(79,143,255,${.4*(1-dist/LINK)*.6})`;ctx.lineWidth=.6;ctx.stroke();}
     }
-
     requestAnimationFrame(draw);
   }
   draw();
 })();
 
-/* ── NAV ── */
+/* ══════════════════════════════════════════
+   NAV + SCROLL REVEAL
+══════════════════════════════════════════ */
 const nav=document.getElementById('nav');
 window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
-
-/* ── SCROLL REVEAL ── */
-const revealEls=document.querySelectorAll('.reveal,.reveal-left');
-const revealObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){e.target.classList.add('up');revealObs.unobserve(e.target)}
-  });
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');revObs.unobserve(e.target);}});
 },{threshold:.1,rootMargin:'0px 0px -48px 0px'});
-revealEls.forEach(el=>revealObs.observe(el));
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
 </script>
 </body>
 </html>
